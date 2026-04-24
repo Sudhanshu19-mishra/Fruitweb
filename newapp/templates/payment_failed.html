@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Payment Failed - Fruitables</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .fail-icon {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 30px rgba(255,65,108,.35);
+        }
+        .order-card {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 4px 30px rgba(0,0,0,.08);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-danger" role="status"></div>
+    </div>
+
+    <div class="container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card order-card p-5 text-center">
+                    <div class="fail-icon">
+                        <i class="fas fa-times fa-3x text-white"></i>
+                    </div>
+                    <h2 class="fw-bold text-danger mb-2">Payment Failed</h2>
+                    <p class="text-muted mb-4">We couldn't verify your payment, or the transaction was cancelled. Please try again.</p>
+
+                    {% if razorpay_order_id %}
+                    <div class="alert alert-warning text-start mb-4">
+                        <strong>Reference ID:</strong> {{ razorpay_order_id }}<br>
+                        <small>If money was deducted from your account, it will be refunded within 5-7 business days.</small>
+                    </div>
+                    {% endif %}
+
+                    <a href="{% url 'chackout' %}" class="btn btn-primary rounded-pill px-5 py-3 text-white fw-bold me-2">
+                        <i class="fas fa-redo me-2"></i> Try Again
+                    </a>
+                    <a href="{% url 'cart' %}" class="btn btn-outline-secondary rounded-pill px-5 py-3 fw-bold mt-2">
+                        <i class="fas fa-shopping-cart me-2"></i> Back to Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
